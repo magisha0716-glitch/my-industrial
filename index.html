@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tax Invoice Form</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+  <div id="invoice" style="max-width: 800px; margin: auto; font-family: Arial, sans-serif; line-height: 1.4;">
+  <h2 style="text-align: center;">TAX INVOICE</h2>
+
+  <div style="margin-bottom: 20px;">
+    <label>Invoice No:</label>
+    <input type="text" id="invoiceNo" placeholder="INV-001" style="width: 200px;"><br><br>
+    
+    <label>Date:</label>
+    <input type="date" id="invoiceDate" style="width: 200px;"><br><br>
+    
+    <label>Customer Name:</label>
+    <input type="text" id="customerName" placeholder="John Doe" style="width: 300px;"><br><br>
+    
+    <label>Customer Address:</label><br>
+    <textarea id="customerAddress" rows="3" style="width: 100%;"></textarea>
+  </div>
+
+  <h3>Item Details</h3>
+  <table border="1" cellspacing="0" cellpadding="8" width="100%">
+    <thead style="background-color: #f2f2f2;">
+      <tr>
+        <th>Description</th>
+        <th>Quantity</th>
+        <th>Rate (₹)</th>
+        <th>Subtotal (₹)</th>
+      </tr>
+    </thead>
+    <tbody id="itemRows">
+      <tr>
+        <td><input type="text" placeholder="Item name" style="width:100%;"></td>
+        <td><input type="number" value="1" style="width:100%;"></td>
+        <td><input type="number" value="0" style="width:100%;"></td>
+        <td>0.00</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button id="addItem" style="margin-top:10px;">+ Add Item</button>
+
+  <div style="margin-top: 20px; text-align: right;">
+    <p>Total: ₹ <span id="totalAmount">0.00</span></p>
+    <p>CGST (6%): ₹ <span id="cgst">0.00</span></p>
+    <p>SGST (6%): ₹ <span id="sgst">0.00</span></p>
+    <h3>Grand Total: ₹ <span id="grandTotal">0.00</span></h3>
+  </div>
+</div>
+
+<!-- PDF Button -->
+<div style="text-align:center; margin-top:20px;">
+  <button id="downloadPDF">Download PDF</button>
+</div>
+  <div id="invoice">
+    <h2>Tax Invoice Form</h2>
+    <label>Invoice No:</label> <input type="text"><br>
+    <label>Date:</label> <input type="date"><br>
+    <label>Customer Name:</label> <input type="text"><br>
+    <label>Customer Address:</label> <input type="text"><br>
+
+    <h3>Item Details</h3>
+    <table>
+      <tr><th>Description</th><th>Qty</th><th>Rate</th><th>Subtotal</th></tr>
+      <tr><td><input></td><td><input></td><td><input></td><td>7.00</td></tr>
+    </table>
+
+    <p>Total: ₹7.00</p>
+    <p>CGST (6%): ₹0.42</p>
+    <p>SGST (6%): ₹0.42</p>
+    <p>Grand Total: ₹7.84</p>
+  </div>
+
+  <button id="downloadPDF">Download PDF</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
